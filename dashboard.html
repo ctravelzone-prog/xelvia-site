@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XELVIA — Dashboard</title>
+<style>
+:root{--bg:#05060a;--panel:#0c0f18;--line:#232a3d;--gold:#d4af37;--gold2:#fde68a;--text:#f4f6fb;--muted:#9aa3b8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:Inter,'Liberation Sans',Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-weight:800;letter-spacing:5px;font-size:20px;color:var(--text);text-decoration:none}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171106;font-weight:800;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+main{padding:56px 0 80px}
+h1{font-size:40px;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}
+.card small{color:var(--muted);display:block;margin-bottom:8px}
+.card b{font-size:30px}
+.card b span{color:var(--gold)}
+.wide{grid-column:1/-1}
+.addr{word-break:break-all;color:var(--gold2)}
+.bar{height:14px;background:#1a2032;border-radius:999px;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.row{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;gap:12px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{padding:13px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+#loginBox{text-align:center;padding:64px 28px}
+#loginBox p{color:var(--muted);max-width:520px;margin:0 auto 28px}
+.hidden{display:none}
+@media(max-width:860px){.grid{grid-template-columns:1fr}h1{font-size:32px}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="brand" href="index.html">XELVIA</a>
+<div>
+<a class="btn ghost" href="index.html" style="margin-right:10px">Home</a>
+<button class="btn" id="connectBtn" onclick="connect()">Connect Wallet</button>
+</div></div></header>
+
+<main class="wrap">
+<div id="loginBox" class="card">
+<h1>Your Dashboard</h1>
+<p>There is no username or password. Your wallet is your account — connect the same wallet you buy with, and your XLV holding, purchases and claims appear here automatically.</p>
+<button class="btn" onclick="connect()">Connect Wallet to Login</button>
+<p style="margin-top:22px;font-size:14px">Use Trust Wallet or MetaMask on BNB Smart Chain. We never ask for your seed phrase.</p>
+</div>
+
+<div id="dash" class="hidden">
+<h1>Dashboard</h1>
+<p class="sub">Wallet: <span class="addr" id="addr">—</span></p>
+<div class="grid">
+<div class="card"><small>Your XLV holding</small><b id="holding">0 <span>XLV</span></b><p style="color:var(--muted);margin-top:8px" id="holdingNote">Presale allocation appears here after you buy.</p></div>
+<div class="card"><small>Claimable now</small><b id="claimable">0 <span>XLV</span></b><p style="color:var(--muted);margin-top:8px">50% at claim open, rest over 60 days.</p></div>
+<div class="card"><small>USDT balance (BEP20)</small><b id="usdtBal">—</b><p style="color:var(--muted);margin-top:8px">Live from BNB Smart Chain.</p></div>
+
+<div class="card wide"><small>Presale progress</small>
+<div class="bar"><i id="barFill"></i></div>
+<div class="row"><span id="raised">Raised $0</span><span>Soft cap $60,000</span><span>Hard cap $310,000</span></div>
+</div>
+
+<div class="card wide"><small>Your purchases</small>
+<table><tr><th>Date</th><th>Paid</th><th>Stage</th><th>XLV</th><th>Status</th></tr>
+<tr><td colspan="5" style="color:var(--muted)" id="noPurchases">No purchases yet. Presale opens soon — Stage 1 price $0.40.</td></tr></table>
+</div>
+
+<div class="card wide"><small>Your referral link</small>
+<p class="addr" id="refLink">—</p>
+<button class="btn ghost" style="margin-top:16px" onclick="copyRef()">Copy referral link</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+var USDT='0x55d398326f99059fF775485246999027B3197955';
+var account=localStorage.getItem('xlv_account')||'';
+function short(a){return a.slice(0,6)+'...'+a.slice(-4)}
+async function connect(){
+  if(!window.ethereum){alert('No wallet found. Open this page inside Trust Wallet or MetaMask browser.');return;}
+  try{
+    var accs=await window.ethereum.request({method:'eth_requestAccounts'});
+    account=accs[0];localStorage.setItem('xlv_account',account);
+    try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x38'}]});}catch(e){}
+    show();
+  }catch(e){alert('Connection cancelled.');}
+}
+async function usdtBalance(addr){
+  var data='0x70a08231'+addr.slice(2).toLowerCase().padStart(64,'0');
+  var r=await fetch('https://bsc-dataseed.binance.org',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:USDT,data:data},'latest']})});
+  var j=await r.json();var v=BigInt(j.result||'0x0');
+  return (Number(v)/1e18).toLocaleString(undefined,{maximumFractionDigits:2});
+}
+function show(){
+  if(!account)return;
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('dash').classList.remove('hidden');
+  document.getElementById('addr').textContent=account;
+  document.getElementById('connectBtn').textContent=short(account);
+  document.getElementById('refLink').textContent=location.origin+location.pathname.replace('dashboard.html','index.html')+'?ref='+account;
+  usdtBalance(account).then(function(b){document.getElementById('usdtBal').textContent='$'+b;})
+    .catch(function(){document.getElementById('usdtBal').textContent='—';});
+}
+function copyRef(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('refLink').textContent);alert('Referral link copied.');}
+show();
+</script></body></html>
