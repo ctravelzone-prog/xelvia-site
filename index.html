@@ -1,144 +1,94 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XELVIA (XLV) — A scarce digital asset</title>
-<meta name="description" content="XELVIA (XLV). Fixed supply of 21,000,000. Presale, tokenomics, utility and roadmap.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XELVIA (XLV) — Empowering the Future of Finance</title>
+<meta name="description" content="XELVIA (XLV). Fixed supply of 21,000,000, like Bitcoin. Presale, tokenomics, utility and roadmap.">
 <style>
-:root{--bg:#05060a;--panel:#0c0f18;--panel2:#10141f;--line:#232a3d;--gold:#d4af37;--gold2:#fde68a;--text:#f4f6fb;--muted:#9aa3b8;--radius:20px}
-*{margin:0;padding:0;box-sizing:border-box}
-body{overflow-x:hidden;background:radial-gradient(900px 560px at 85% 8%,rgba(212,175,55,.16),transparent 60%),radial-gradient(700px 500px at 8% 42%,rgba(212,175,55,.07),transparent 60%),var(--bg);color:var(--text);font-family:Inter,'Liberation Sans',Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
+*{margin:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Inter,'Liberation Sans',Arial,sans-serif;color:#fff;overflow-x:hidden;background:radial-gradient(900px 600px at 85% 6%,rgba(212,175,55,.20),transparent 62%),radial-gradient(700px 520px at 0% 46%,rgba(146,96,10,.22),transparent 60%),#0a0602}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(5,6,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:5px;font-size:20px}
-.brand svg{width:46px;height:46px}
-.links{display:flex;gap:34px;color:var(--muted);font-size:15px}
-.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171106;font-weight:800;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;font-size:16px}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
-.hero{padding:84px 24px 64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
-.kicker{color:var(--gold);letter-spacing:4px;font-size:13px;font-weight:700}
-h1{font-size:72px;line-height:1.05;margin:18px 0 20px;letter-spacing:-1px}
-h1 span{color:var(--gold)}
-.lead{color:var(--muted);font-size:19px;max-width:560px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.stat{background:rgba(18,16,12,.86);border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:20px}
-.stat b{font-size:26px;display:block;overflow-wrap:anywhere}
-.stat small{color:var(--muted)}
-.coin{display:flex;justify-content:center}
-.coin svg{width:min(420px,80vw);height:auto;filter:drop-shadow(0 34px 54px rgba(0,0,0,.7))}
-.card{background:rgba(18,16,12,.86);border:1px solid rgba(212,175,55,.32);box-shadow:0 18px 50px rgba(0,0,0,.45);border-radius:var(--radius);padding:34px}
-section{padding:64px 0}
-h2{font-size:38px;margin-bottom:14px}
-.sub{color:var(--muted);max-width:680px;margin-bottom:34px}
-.presale{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.bar{height:16px;background:#1a2032;border-radius:999px;overflow:hidden;margin:16px 0 10px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.row{display:flex;justify-content:space-between;color:var(--muted);font-size:15px}
-.stage{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
-.stage:last-child{border:0}
-.stage b{color:var(--gold2)}
-label{display:block;color:var(--muted);font-size:14px;margin:18px 0 8px}
-input{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:16px;font-size:18px}
-.get{font-size:30px;font-weight:800;margin:20px 0}
-.get span{color:var(--gold)}
-.note{color:var(--muted);font-size:14px;margin-top:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.card h3{font-size:21px;margin-bottom:10px}
-.card p{color:var(--muted)}
-table{width:100%;border-collapse:collapse}
-td,th{padding:16px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--muted);font-weight:600}
-td:last-child,th:last-child{text-align:right}
-.pct{color:var(--gold2);font-weight:800}
-.road{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.phase{color:var(--gold);font-weight:800;letter-spacing:2px;font-size:13px}
-footer{border-top:1px solid var(--line);padding:44px 0;color:var(--muted);font-size:14px}
-@media(max-width:860px){.links{display:none}.hero,.presale,.grid2{grid-template-columns:1fr}.hero{padding:48px 24px 40px;gap:36px}h1{font-size:40px}.btn{padding:11px 18px;font-size:14px}.brand{font-size:17px;letter-spacing:3px}.grid3,.road{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr;gap:10px}.stat{padding:14px}.stat b{font-size:19px}section{padding:44px 0}}
+header{position:sticky;top:0;z-index:9;background:rgba(10,6,2,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,175,55,.22)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{font-weight:800;letter-spacing:5px;font-size:19px}
+.links{display:flex;gap:26px}.links a{color:#cfc6b2;text-decoration:none;font-size:15px}
+.btns{display:flex;gap:10px}
+.pill{background:linear-gradient(180deg,#fde68a,#d4af37);color:#171106;padding:11px 24px;border-radius:999px;font-weight:800;text-decoration:none}
+.ghost{border:1px solid rgba(212,175,55,.6);color:#fde68a;padding:11px 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:72px 0 30px}
+h1{font-size:62px;line-height:1.12;background:linear-gradient(180deg,#fde68a,#c9962e);-webkit-background-clip:text;color:transparent}
+.lead{color:#cfc6b2;font-size:18px;line-height:1.7;margin:20px 0 28px;max-width:520px}
+.coin{width:100%;border-radius:22px;display:block;box-shadow:0 34px 80px rgba(0,0,0,.65)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 10px}
+.stat{background:rgba(20,14,4,.82);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:20px;text-align:center}
+.stat b{font-size:25px;color:#fde68a;display:block}.stat small{color:#b8a97e}
+section{padding:64px 0}h2{font-size:40px;margin-bottom:12px}h2 span{color:#d4af37}
+.sub{color:#cfc6b2;font-size:17px;line-height:1.65;max-width:680px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.card{background:rgba(20,14,4,.82);border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:28px}
+.bar{height:12px;background:#2a2110;border-radius:99px;margin:16px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9962e,#fde68a);border-radius:99px}
+.row{display:flex;justify-content:space-between;color:#cfc6b2;padding:11px 0;border-bottom:1px solid rgba(212,175,55,.16)}.row b{color:#fde68a}
+input{width:100%;padding:16px;border-radius:14px;border:1px solid rgba(212,175,55,.45);background:#120c03;color:#fff;font-size:18px;margin:14px 0}
+.buy{width:100%;border:0;cursor:pointer;background:linear-gradient(180deg,#fde68a,#d4af37);color:#171106;padding:16px;border-radius:999px;font-weight:800;font-size:17px}
+table{width:100%;border-collapse:collapse;margin-top:24px}td{padding:15px 10px;border-bottom:1px solid rgba(212,175,55,.16);color:#e8dfc8}td:last-child{text-align:right;color:#fde68a;font-weight:700}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.cards3 .card h3{color:#fde68a;margin-bottom:10px;font-size:20px}.cards3 .card p{color:#cfc6b2;line-height:1.65}
+footer{border-top:1px solid rgba(212,175,55,.22);padding:38px 0 52px;color:#a99c7c;font-size:14px;line-height:1.8}footer a{color:#fde68a}
+@media(max-width:820px){.hero,.grid,.cards3{grid-template-columns:1fr}h1{font-size:44px}.links{display:none}.stat b{font-size:18px}}
 </style></head><body>
-<header><div class="wrap nav">
-<a class="brand" href="#"><svg viewBox="0 0 300 300"><defs><radialGradient id="hc" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#2b2113"/><stop offset="1" stop-color="#0a0702"/></radialGradient><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#92600a"/></linearGradient></defs><circle cx="150" cy="150" r="142" fill="url(#hc)"/><circle cx="150" cy="150" r="140" fill="none" stroke="url(#hg)" stroke-width="5"/><polygon points="150,62 226,106 226,194 150,238 74,194 74,106" fill="none" stroke="url(#hg)" stroke-width="10" stroke-linejoin="round"/><polygon points="104,104 132,104 150,132 168,104 196,104 164,150 196,196 168,196 150,168 132,196 104,196 136,150" fill="url(#hg)"/></svg>XELVIA</a>
-<nav class="links"><a href="dashboard.html">Dashboard</a><a href="#presale">Presale</a><a href="#utility">Utility</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a></nav>
-<a class="btn ghost" href="dashboard.html" style="margin-right:10px">Login</a><a class="btn" href="#presale">Join Presale</a></div></header>
-
-<div class="wrap hero">
-<div>
-<div class="kicker">— PRESALE STAGE 1 OPENING SOON</div>
-<h1>Empowering the Future of Finance with XELVIA<br><span>Built like a main asset,</span> not a meme.</h1>
-<p class="lead">XELVIA has a hard cap of only 21,000,000 coins — forever. No minting, no billion-coin supply, no fraction-of-a-cent pricing. Presale opens in three stages, then XLV lists with locked liquidity.</p>
-<div class="stats">
-<div class="stat"><b>21,000,000</b><small>Total supply, fixed</small></div>
-<div class="stat"><b>$0.08</b><small>Listing target price</small></div>
-<div class="stat"><b>12 months</b><small>Liquidity lock</small></div>
-</div></div>
-<div class="coin"><svg viewBox="0 0 300 300"><defs><radialGradient id="bc" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#2b2113"/><stop offset=".55" stop-color="#171106"/><stop offset="1" stop-color="#0a0702"/></radialGradient><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#92600a"/></linearGradient></defs><circle cx="150" cy="150" r="142" fill="url(#bc)"/><circle cx="150" cy="150" r="140" fill="none" stroke="url(#bg2)" stroke-width="4"/><circle cx="150" cy="150" r="120" fill="none" stroke="url(#bg2)" stroke-width="2" stroke-dasharray="3 7"/><polygon points="150,62 226,106 226,194 150,238 74,194 74,106" fill="none" stroke="url(#bg2)" stroke-width="9" stroke-linejoin="round"/><polygon points="104,104 132,104 150,132 168,104 196,104 164,150 196,196 168,196 150,168 132,196 104,196 136,150" fill="url(#bg2)"/></svg></div>
-</div>
-
-<div style="max-width:640px;margin:0 auto;padding:0 20px"><img src="assets/coin-3d.webp" alt="XELVIA coin" style="width:100%;border-radius:20px;display:block"></div>
-<section id="presale"><div class="wrap">
-<h2>Presale</h2>
-<p class="sub">Three stages. Earlier buyers pay less. Soft cap $60,000 — listing proceeds once the soft cap is reached.</p>
-<div class="presale">
-<div class="card">
-<div class="row"><span>Raised so far</span><b style="color:#fff">$0</b></div>
-<div class="bar"><i id="barFill"></i></div>
-<div class="row"><span>Soft cap $60,000</span><span>Hard cap $310,000</span></div>
-<div style="margin-top:26px">
-<div class="stage"><span><b>Stage 1</b> &middot; 1,575,000 XLV</span><span>$0.032</span></div>
-<div class="stage"><span><b>Stage 2</b> &middot; 1,575,000 XLV</span><span>$0.048</span></div>
-<div class="stage"><span><b>Stage 3</b> &middot; 2,100,000 XLV</span><span>$0.064</span></div>
-<div class="stage"><span><b>Listing target</b></span><span>$0.08</span></div>
-</div></div>
-<div class="card">
-<h3>Buy XLV</h3>
-<p>Stage 1 price: $0.032 per XLV. Minimum purchase $10.</p>
-<label for="usd">You pay (USDT, BEP20)</label>
-<input id="usd" type="number" min="10" value="100">
-<div class="get">You receive <span id="xlv">3,125 XLV</span></div>
-<button class="btn" style="width:100%" onclick="alert('Presale is not open yet. Join the waitlist and we will notify you before Stage 1 opens.')">Connect Wallet</button>
-<p class="note">Your XLV balance will appear here after purchase. Claim opens at listing: 50% immediately, 50% over the following two months.</p>
-</div></div></div></section>
-
-<section id="utility"><div class="wrap">
-<h2>Real utility, planned from day one</h2>
-<p class="sub">XLV is designed to be used, not just traded. Utility activates after listing, when a real market price exists.</p>
-<div class="grid3">
-<div class="card"><h3>Deposit with XLV</h3><p>Planned: deposit into the Nexora FX platform using XLV, converted instantly at the live market rate into your USD balance.</p></div>
-<div class="card"><h3>Holder benefits</h3><p>Planned: fee discounts and VIP access tiers for XLV holders across partner platforms.</p></div>
-<div class="card"><h3>Staking</h3><p>Planned: stake XLV to earn rewards from the ecosystem allocation. Rewards are variable and never guaranteed.</p></div>
+<header><div class="wrap nav"><div class="brand">XELVIA</div>
+<nav class="links"><a href="#presale">Presale</a><a href="#utility">Utility</a><a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="dashboard.html">Dashboard</a></nav>
+<div class="btns"><a class="ghost" href="dashboard.html">Login</a><a class="pill" href="#presale">Join Presale</a></div></div></header>
+<div class="wrap"><div class="hero"><div>
+<h1>Empowering the Future of Finance with XELVIA</h1>
+<p class="lead">21,000,000 coins. Fixed forever — like Bitcoin. Presale, locked liquidity and real utility, built like a main market asset, not a meme.</p>
+<a class="ghost" href="#presale">Get Started</a>
+<div class="stats"><div class="stat"><b>21,000,000</b><small>Total supply, fixed</small></div>
+<div class="stat"><b>$0.08</b><small>Listing target</small></div>
+<div class="stat"><b>12 months</b><small>Liquidity lock</small></div></div></div>
+<img class="coin" src="assets/coin-3d.webp" alt="XELVIA gold coin"></div></div>
+<section id="presale"><div class="wrap"><h2>Presale <span>Stages</span></h2>
+<p class="sub">Three stages, then listing. Early buyers get the lowest price. Minimum purchase $10 in USDT (BEP20).</p>
+<div class="grid"><div class="card">
+<div class="row"><span>Raised so far</span><b>$0</b></div><div class="bar"><i></i></div>
+<div class="row"><span>Soft cap</span><b>$60,000</b></div>
+<div class="row"><span>Hard cap</span><b>$310,000</b></div>
+<div class="row"><span>Stage 1 · 1,575,000 XLV</span><b>$0.032</b></div>
+<div class="row"><span>Stage 2 · 1,575,000 XLV</span><b>$0.048</b></div>
+<div class="row"><span>Stage 3 · 2,100,000 XLV</span><b>$0.064</b></div>
+<div class="row"><span>Listing target</span><b>$0.08</b></div></div>
+<div class="card"><h3 style="color:#fde68a">Buy XLV</h3>
+<p style="color:#cfc6b2;margin-top:8px">Stage 1 price: $0.032 per XLV. Minimum purchase $10.</p>
+<input id="usd" type="number" min="10" value="100" oninput="document.getElementById('out').textContent=(this.value/0.032).toLocaleString(undefined,{maximumFractionDigits:2})">
+<div class="row"><span>You receive</span><b><span id="out">3,125</span> XLV</b></div>
+<button class="buy" style="margin-top:18px" onclick="alert('Presale is not open yet. Join the waitlist and we will notify you before Stage 1 opens.')">Connect Wallet</button>
+<p style="color:#a99c7c;font-size:13px;margin-top:14px">Presale opens after contract deployment and community launch. Your holding will appear in your dashboard.</p></div>
 </div></div></section>
-
-<section id="tokenomics"><div class="wrap">
-<h2>Tokenomics</h2>
+<section id="utility"><div class="wrap"><h2>Real <span>Utility</span></h2>
+<p class="sub">XELVIA is built to be used, not just traded. Planned utility after listing:</p>
+<div class="cards3">
+<div class="card"><h3>Platform Deposit</h3><p>Deposit XLV into partner trading platforms and convert instantly at the live market rate into USD balance.</p></div>
+<div class="card"><h3>Holder Benefits</h3><p>Fee discounts, priority access and exclusive features for long-term XLV holders.</p></div>
+<div class="card"><h3>Staking Rewards</h3><p>Stake XLV from the ecosystem allocation and earn rewards while supporting the network.</p></div>
+</div></div></section>
+<section id="tokenomics"><div class="wrap"><h2>Tokenomics</h2>
 <p class="sub">21,000,000 XLV. Fixed forever — the contract cannot mint new coins.</p>
-<div class="card"><table>
-<tr><th>Allocation</th><th>Coins</th><th>Share</th></tr>
-<tr><td>Presale</td><td>5,24,200,000</td><td class="pct">25%</td></tr>
-<tr><td>Liquidity (locked 12 months)</td><td>3,14,200,000</td><td class="pct">15%</td></tr>
-<tr><td>Ecosystem &amp; staking rewards</td><td>4,200,000</td><td class="pct">20%</td></tr>
-<tr><td>Marketing &amp; partnerships (vesting)</td><td>2,100,000</td><td class="pct">10%</td></tr>
-<tr><td>Team (6-month lock, 24-month vesting)</td><td>2,100,000</td><td class="pct">10%</td></tr>
-<tr><td>Treasury reserve (multisig)</td><td>4,200,000</td><td class="pct">20%</td></tr>
-</table>
-<p class="note">At the $0.08 listing target, fully diluted value is $1,680,000. Presale funds: 60% liquidity, 20% marketing &amp; listings, 10% audit &amp; development, 10% reserve. All wallets will be published for on-chain verification.</p>
+<table>
+<tr><td>Presale</td><td>5,250,000 · 25%</td></tr>
+<tr><td>Liquidity (locked 12 months)</td><td>3,150,000 · 15%</td></tr>
+<tr><td>Ecosystem &amp; staking rewards</td><td>4,200,000 · 20%</td></tr>
+<tr><td>Marketing &amp; partnerships (vesting)</td><td>2,100,000 · 10%</td></tr>
+<tr><td>Team (6-month lock, 24-month vesting)</td><td>2,100,000 · 10%</td></tr>
+<tr><td>Treasury reserve</td><td>4,200,000 · 20%</td></tr></table>
+<p class="sub" style="margin-top:18px">At the $0.08 listing target, fully diluted value is $1,680,000. Presale funds: 60% liquidity, 20% marketing &amp; listings, 10% audit &amp; development, 10% reserve. All wallets will be published for on-chain verification.</p>
+</div></section>
+<section id="roadmap"><div class="wrap"><h2>Roadmap</h2><div class="cards3">
+<div class="card"><h3>Phase 1 — Foundation</h3><p>Brand, whitepaper, smart contracts, website, dashboard and community launch.</p></div>
+<div class="card"><h3>Phase 2 — Presale</h3><p>Three-stage presale, public progress, verified contract and published wallets.</p></div>
+<div class="card"><h3>Phase 3 — Listing</h3><p>PancakeSwap listing with locked liquidity, claims open, DexScreener visibility.</p></div>
+<div class="card"><h3>Phase 4 — Utility</h3><p>Platform deposit utility, staking, holder benefits and CoinGecko / CoinMarketCap listings.</p></div>
+<div class="card"><h3>Phase 5 — Growth</h3><p>Exchange listings ladder, partnerships and international marketing.</p></div>
+<div class="card"><h3>Always</h3><p>No minting. No hidden supply. Transparent wallets and locked liquidity.</p></div>
 </div></div></section>
-
-<section id="roadmap"><div class="wrap">
-<h2>Roadmap</h2><p class="sub">Each phase ships before the next begins.</p>
-<div class="road">
-<div class="card"><div class="phase">PHASE 1</div><h3>Foundation</h3><p>Brand, website, community channels and waitlist. Contract written and tested on testnet.</p></div>
-<div class="card"><div class="phase">PHASE 2</div><h3>Presale</h3><p>Three-stage presale with on-chain progress, published treasury wallet and transparent allocation of funds.</p></div>
-<div class="card"><div class="phase">PHASE 3</div><h3>Listing</h3><p>PancakeSwap listing with 12-month locked liquidity. DexScreener chart, CoinGecko &amp; CoinMarketCap applications.</p></div>
-<div class="card"><div class="phase">PHASE 4</div><h3>Utility</h3><p>XLV deposits, holder benefits and staking go live. Centralised exchange listings pursued as volume grows.</p></div>
-</div></div></section>
-
-<footer><div class="wrap">
-<p><b style="color:#fff;letter-spacing:4px">XELVIA</b> &middot; XLV &middot; <a href="terms.html">Presale Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
-<p style="margin-top:14px">Official treasury wallet (BNB Smart Chain): <span style="color:#fde68a;word-break:break-all">0xc9b549f10E02710f46a12262842506BAE2EB29A4</span></p>
-<p style="margin-top:14px">Risk notice: cryptocurrency is volatile and you can lose some or all of your money. The listing price is a target, not a guarantee — after listing, the market sets the price and it can fall below the presale price. Nothing on this page is financial advice. Never invest money you cannot afford to lose.</p>
-</div></footer>
-<script>
-var usd=document.getElementById('usd'),xlv=document.getElementById('xlv');
-function calc(){var v=parseFloat(usd.value)||0;xlv.textContent=(v/0.032).toLocaleString(undefined,{maximumFractionDigits:2})+' XLV';}
-usd.addEventListener('input',calc);calc();
-</script></body></html>
+<footer><div class="wrap"><div class="brand" style="margin-bottom:12px">XELVIA</div>
+<p><a href="terms.html">Presale Terms</a> · <a href="privacy.html">Privacy</a> · <a href="XELVIA-Whitepaper.pdf">Whitepaper</a> · <a href="dashboard.html">Dashboard</a></p>
+<p>Official treasury wallet: 0xc9b549f10E02710f46a12262842506BAE2EB29A4</p>
+<p>Cryptocurrency is volatile. The listing figure is a target, not a guaranteed price, and no return is guaranteed. Never share your seed phrase with anyone.</p>
+</div></footer></body></html>
